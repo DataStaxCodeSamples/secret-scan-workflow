@@ -13,3 +13,5 @@ effect until the ruleset is moved to it.
 
 If the scan flags something in your pull request, see the comment it posts: remove the secret and
 revoke it, or mark a false positive in `.secrets.baseline`.
+
+Sandbox copy.
