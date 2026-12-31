@@ -234,10 +234,14 @@ def markdown(report):
     blocking = by_line(report["blocking"])
     lines = [MARKER]
     if blocking:
-        lines += ["### :x: Secret scan: possible secrets added on %d line(s); merge blocked"
+        # The scan doesn't know the ruleset's state (Disabled, Evaluate or Active), so it says
+        # the check failed and leaves blocking to GitHub.
+        lines += ["### :x: Secret scan failed: possible secrets added on %d line(s)"
                   % len(blocking),
+                  "", "Where the `secret-scan` ruleset is Active, this pull request can't merge "
+                  "until this check passes.",
                   "", table(blocking, [("Type", "type"), ("File", "file"), ("Line", "line"),
-                                        ("Why it blocks", "reason")]), "",
+                                        ("Why it fails", "reason")]), "",
                   "**What to do:**",
                   "- **A real secret:** remove it from the code, revoke or rotate the credential "
                   "with its issuer, then push again. Removing it isn't enough: it's already been "

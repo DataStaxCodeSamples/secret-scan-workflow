@@ -8,7 +8,7 @@ This repository is a copy. Don't change it here: changes are made in the source 
 by SecEng, and copied. The ruleset requires the workflow at a fixed commit, so a change here has no
 effect until the ruleset is moved to it.
 
-- Source: `riptano/gh-detect-secrets` at commit `81d79630bacc338ce700a60db1480f6a7a70a49b`
+- Source: `riptano/gh-detect-secrets`, branch `test/phase0-sandbox` (sandbox test copy)
 - Workflow: `.github/workflows/secret-scan.yml`
 
 If the scan flags something in your pull request, see the comment it posts: remove the secret and
