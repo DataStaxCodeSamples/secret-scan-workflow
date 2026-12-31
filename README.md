@@ -15,3 +15,4 @@ If the scan flags something in your pull request, see the comment it posts: remo
 revoke it, or mark a false positive in `.secrets.baseline`.
 
 Sandbox copy.
+The ruleset requires the workflow from the branch `live`, which only SecEng moves forward.
