@@ -5,14 +5,11 @@ organization ruleset `secret-scan`. It runs IBM Detect Secrets on each pull requ
 on secrets the pull request adds. Its report lists type, file and line, never secret values.
 
 This repository is a copy. Don't change it here: changes are made in the source repository, reviewed
-by SecEng, and copied. The ruleset requires the workflow at a fixed commit, so a change here has no
-effect until the ruleset is moved to it.
+by SecEng, and copied. The ruleset runs the workflow from the branch `live`, which only the SecEng
+team can move, so a change on `main` has no effect until SecEng releases it.
 
-- Source: `riptano/gh-detect-secrets` at commit `2aebd3b1f8c6be1b5c0037111c50eee0bffdbbc8`
+- Source: `riptano/gh-detect-secrets`
 - Workflow: `.github/workflows/secret-scan.yml`
 
 If the scan flags something in your pull request, see the comment it posts: remove the secret and
 revoke it, or mark a false positive in `.secrets.baseline`.
-
-Sandbox copy.
-The ruleset requires the workflow from the branch `live`, which only SecEng moves forward.
