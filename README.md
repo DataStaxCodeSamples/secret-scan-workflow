@@ -6,10 +6,12 @@ on secrets the pull request adds. Its report lists type, file and line, never se
 
 This repository is a copy. Don't change it here: changes are made in the source repository, reviewed
 by SecEng, and copied. The ruleset runs the workflow from the branch `live`, which only the SecEng
-team can move, so a change on `main` has no effect until SecEng releases it.
+team can move, so a change on `main` has no effect until SecEng releases it. `main` itself changes
+only by pull request, approved by SecEng or merged by a SecEng team member.
 
 - Source: `riptano/gh-detect-secrets`
 - Workflow: `.github/workflows/secret-scan.yml`
 
 If the scan flags something in your pull request, see the comment it posts: remove the secret and
-revoke it, or mark a false positive in `.secrets.baseline`.
+revoke it, or, if it isn't a secret, add the entry the comment gives to `.secret-scan-ignore`
+(the comment has a link that does it).
